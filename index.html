@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Álvaro Morata Memorial Award · WC 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Tokens ─────────────────────────────────────── */
+    :root {
+      --bg:      #141940;
+      --surface: #1E2868;
+      --card:    #2A398D;   /* Hermes */
+      --green:   #3CAC3B;   /* Average Green */
+      --red:     #E61D25;   /* Torch Red */
+      --text:    #D1D4D1;   /* Light Gray */
+      --muted:   rgba(209,212,209,.48);
+      --border:  rgba(255,255,255,.08);
+      --como:    #4DAAE8;
+      --pumas:   #F5B800;
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',-apple-system,sans-serif; min-height:100vh; }
+
+    /* ── Header ─────────────────────────────────────── */
+    .header { background:var(--green); padding:16px 20px 14px; text-align:center; }
+    .award-eyebrow { font-size:9px; color:rgba(255,255,255,.7); letter-spacing:.3em; text-transform:uppercase; margin-bottom:5px; }
+    .award-title   { font-family:'Bebas Neue',sans-serif; font-size:30px; color:#fff; letter-spacing:.12em; line-height:1; }
+    .award-matchup { font-size:11px; color:rgba(255,255,255,.82); letter-spacing:.14em; text-transform:uppercase; margin-top:6px; }
+
+    .container { max-width:740px; margin:0 auto; padding:24px 16px 0; }
+
+    /* ── Scoreboard ─────────────────────────────────── */
+    .scoreboard {
+      background:var(--surface); border-radius:14px; border-top:3px solid var(--green);
+      padding:26px 20px 20px; display:flex; align-items:center;
+      position:relative; overflow:hidden; margin-bottom:0;
+    }
+    .scoreboard::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(ellipse 55% 90% at 22% 50%, rgba(77,170,232,.11) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 90% at 78% 50%, rgba(245,184,0,.08) 0%, transparent 65%);
+    }
+    .sb-side { flex:1; text-align:center; position:relative; }
+    .sb-club { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:.14em; color:var(--muted); margin-bottom:8px; }
+    .sb-num  { font-family:'Bebas Neue',sans-serif; font-size:100px; line-height:1; transition:text-shadow .4s; }
+    .sb-num.como  { color:var(--como); }
+    .sb-num.pumas { color:var(--pumas); }
+    .sb-num.leading { text-shadow:0 0 50px currentColor; }
+    .sb-meta { font-size:9px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; margin-top:6px; }
+    .sb-div  { display:flex; flex-direction:column; align-items:center; gap:5px; padding:0 10px; }
+    .sb-line { width:1px; height:42px; background:var(--border); }
+    .sb-vs   { font-family:'Bebas Neue',sans-serif; font-size:13px; color:var(--muted); }
+
+    /* ── Leader ribbon ──────────────────────────────── */
+    .leader-wrap { text-align:center; margin-bottom:26px; }
+    .leader-pill {
+      display:inline-block; font-size:9px; font-weight:700;
+      letter-spacing:.18em; text-transform:uppercase;
+      padding:5px 16px; border-radius:0 0 10px 10px; color:#000;
+    }
+
+    /* ── Two-column breakdown ───────────────────────── */
+    .breakdown { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:32px; }
+    .club-col  { flex:1; min-width:240px; }
+
+    .col-header {
+      display:flex; justify-content:space-between; align-items:flex-end;
+      padding-bottom:10px; margin-bottom:12px;
+      border-bottom:2px solid transparent;
+    }
+    .col-header.como  { border-color:var(--como); }
+    .col-header.pumas { border-color:var(--pumas); }
+    .ch-label { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin-bottom:3px; }
+    .ch-name  { font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:.05em; }
+    .ch-name.como  { color:var(--como); }
+    .ch-name.pumas { color:var(--pumas); }
+    .ch-count { font-size:13px; font-weight:700; color:var(--text); text-align:right; }
+
+    /* ── Player block ───────────────────────────────── */
+    .player-block {
+      background:var(--card); border-radius:8px;
+      border:1px solid var(--border); border-left-width:3px;
+      overflow:hidden; margin-bottom:7px;
+    }
+    .player-block.no-goal { border-left-color:var(--border); }
+    .player-block.scored.como  { border-left-color:var(--como);  border-color:rgba(77,170,232,.25); }
+    .player-block.scored.pumas { border-left-color:var(--pumas); border-color:rgba(245,184,0,.25); }
+
+    /* Player header row */
+    .pb-head {
+      display:flex; align-items:center; gap:8px;
+      padding:10px 12px 9px;
+    }
+    .pb-flag { font-size:18px; line-height:1; flex-shrink:0; }
+    .pb-name { flex:1; font-size:13px; font-weight:600; color:var(--text); min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .pb-tally { display:flex; align-items:center; gap:3px; flex-shrink:0; }
+    .pb-tally.como  { color:var(--como); }
+    .pb-tally.pumas { color:var(--pumas); }
+    .pb-tally.zero  { color:rgba(255,255,255,.14); }
+    .tally-n    { font-family:'Bebas Neue',sans-serif; font-size:34px; line-height:1; }
+    .tally-ball { font-size:15px; line-height:1; margin-top:1px; }
+
+    /* Per-match rows */
+    .match-rows { border-top:1px solid var(--border); }
+    .mr {
+      display:grid;
+      grid-template-columns:1fr 62px minmax(36px,auto);
+      align-items:center;
+      padding:7px 12px;
+      border-bottom:1px solid var(--border);
+      gap:6px;
+    }
+    .mr:last-child { border-bottom:none; }
+    .mr-match  { font-size:10px; color:var(--muted); letter-spacing:.02em; }
+    .mr-result { font-size:10px; font-weight:700; text-align:center; }
+    .r-win  { color:var(--green); }
+    .r-loss { color:var(--red);   }
+    .r-draw { color:var(--text);  }
+    /* scored: Inter, club colour, shows "⚽ 35'"   */
+    .mr-goal        { text-align:right; }
+    .mr-goal.scored { font-size:10px; font-weight:700; }
+    .mr-goal.scored.como  { color:var(--como);  }
+    .mr-goal.scored.pumas { color:var(--pumas); }
+    /* zero: Bebas Neue dash, very muted            */
+    .mr-goal.zero { font-family:'Bebas Neue',sans-serif; font-size:22px; line-height:1; color:rgba(255,255,255,.12); }
+
+    /* ── Bottom bar ─────────────────────────────────── */
+    .bottom-bar {
+      display:flex; flex-direction:column; align-items:center;
+      gap:10px; padding:22px 16px 32px;
+      border-top:1px solid var(--border);
+      max-width:740px; margin:0 auto;
+    }
+    .status-msg { font-size:10px; height:14px; text-align:center; }
+    .status-msg.err { color:var(--red);   }
+    .status-msg.ok  { color:var(--green); }
+
+    .update-btn {
+      background:var(--green); color:#fff; border:none; border-radius:7px;
+      padding:11px 28px; font-family:'Bebas Neue',sans-serif;
+      font-size:17px; letter-spacing:.18em; cursor:pointer;
+      display:flex; align-items:center; gap:8px;
+      transition:opacity .2s; white-space:nowrap;
+    }
+    .update-btn:hover:not(:disabled) { opacity:.88; }
+    .update-btn:disabled { opacity:.4; cursor:not-allowed; }
+    .spinner {
+      width:14px; height:14px;
+      border:2px solid rgba(255,255,255,.3); border-top-color:#fff;
+      border-radius:50%; animation:spin .8s linear infinite; flex-shrink:0;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .update-info {
+      font-size:10px; color:var(--muted); text-align:center; line-height:1.5;
+    }
+    .update-info a { color:var(--muted); text-decoration:underline; text-underline-offset:2px; }
+    .update-info a:hover { color:var(--text); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ────────────────────────────────────── -->
+  <div class="header">
+    <div class="award-eyebrow">The</div>
+    <div class="award-title">Álvaro Morata Memorial Award</div>
+    <div class="award-matchup">Como 1907 v Pumas UNAM · FIFA World Cup 2026</div>
+  </div>
+
+  <div class="container">
+
+    <!-- ── Scoreboard ──────────────────────────────── -->
+    <div class="scoreboard">
+      <div class="sb-side">
+        <div class="sb-club">Como 1907</div>
+        <div class="sb-num como leading" id="como-score">1</div>
+        <div class="sb-meta" id="como-meta">3 Players</div>
+      </div>
+      <div class="sb-div">
+        <div class="sb-line"></div><div class="sb-vs">vs</div><div class="sb-line"></div>
+      </div>
+      <div class="sb-side">
+        <div class="sb-club">Pumas UNAM</div>
+        <div class="sb-num pumas" id="pumas-score">0</div>
+        <div class="sb-meta" id="pumas-meta">1 Player</div>
+      </div>
+    </div>
+
+    <!-- ── Leader ribbon ────────────────────────────── -->
+    <div class="leader-wrap">
+      <div class="leader-pill" id="leader-pill" style="background:var(--como)">Como leads</div>
+    </div>
+
+    <!-- ── Two-column breakdown ─────────────────────── -->
+    <div class="breakdown">
+      <div class="club-col" id="como-col"></div>
+      <div class="club-col" id="pumas-col"></div>
+    </div>
+
+  </div><!-- /container -->
+
+  <!-- ── Bottom bar ───────────────────────────────── -->
+  <div class="bottom-bar">
+    <div class="status-msg" id="status-msg"></div>
+    <button class="update-btn" id="update-btn" onclick="fetchResults()">
+      <span id="btn-icon">↻</span>
+      <span id="btn-label">Update Results</span>
+    </button>
+    <div class="update-info">
+      Last updated: <span id="last-upd">Jun 17, 2026</span>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/openfootball/worldcup.json" target="_blank" rel="noopener">openfootball/worldcup.json</a>
+      &nbsp;·&nbsp;
+      designed by <a href="https://github.com/teowaits" target="_blank" rel="noopener">teowaits</a>
+    </div>
+  </div>
+
+  <script>
+  // ═══════════════════════════════════════════════════
+  // CONFIG
+  // ═══════════════════════════════════════════════════
+  var DATA_URL = 'https://raw.githubusercontent.com/openfootball/worldcup.json/master/2026/worldcup.json';
+
+  var TRACKED = [
+    { name:'Martin Baturina',        tokens:['baturina'],                        country:'Croatia',   flag:'🇭🇷', club:'como'  },
+    { name:'Nicolás Paz',            tokens:['n. paz','nicolas paz','nico paz'], country:'Argentina', flag:'🇦🇷', club:'como'  },
+    { name:'Assane Diao',            tokens:['a. diao','assane diao','diao'],    country:'Senegal',   flag:'🇸🇳', club:'como'  },
+    { name:'Adalberto Carrasquilla', tokens:['carrasquilla'],                    country:'Panama',    flag:'🇵🇦', club:'pumas' },
+  ];
+
+  var ABBREV = {
+    'Argentina':'ARG','Algeria':'ALG','Austria':'AUT','Jordan':'JOR',
+    'Croatia':'CRO','England':'ENG','Ghana':'GHA','Panama':'PAN',
+    'France':'FRA','Senegal':'SEN','Norway':'NOR','Iraq':'IRQ',
+    'Mexico':'MEX','South Africa':'RSA','USA':'USA','Canada':'CAN',
+    'Brazil':'BRA','Paraguay':'PAR','Spain':'ESP','Morocco':'MAR',
+    'Portugal':'POR','DR Congo':'COD','Belgium':'BEL','Egypt':'EGY',
+    'Germany':'GER','Curaçao':'CUR','Italy':'ITA','Haiti':'HAI',
+    'Japan':'JPN','New Zealand':'NZL','Sweden':'SWE','Tunisia':'TUN',
+    'Netherlands':'NED','Saudi Arabia':'KSA','Uruguay':'URU',
+    'South Korea':'KOR','Czech Republic':'CZE','Australia':'AUS',
+    'Switzerland':'SUI','Colombia':'COL','Uzbekistan':'UZB',
+    'Cape Verde':'CPV','Ivory Coast':'CIV','Ecuador':'ECU',
+    'Bosnia and Herzegovina':'BIH','Qatar':'QAT','Scotland':'SCO',
+    'Turkey':'TUR','Iran':'IRI',
+  };
+  function abbr(n) { return ABBREV[n] || n.slice(0,3).toUpperCase(); }
+  function norm(s) { return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+
+  // ═══════════════════════════════════════════════════
+  // STATE — initial data, replaced on fetch
+  // ═══════════════════════════════════════════════════
+  var state = {
+    como: {
+      total: 1,
+      players: [
+        { name:'Martin Baturina',        flag:'🇭🇷',
+          matches:[{ str:'CRO vs ENG', result:'L 2–4', goals:1, minutes:[] }] },
+        { name:'Nicolás Paz',            flag:'🇦🇷',
+          matches:[{ str:'ARG vs ALG', result:'W 3–0', goals:0, minutes:[] }] },
+        { name:'Assane Diao',            flag:'🇸🇳',
+          matches:[{ str:'FRA vs SEN', result:'L 1–3', goals:0, minutes:[] }] },
+      ],
+    },
+    pumas: {
+      total: 0,
+      players: [
+        { name:'Adalberto Carrasquilla', flag:'🇵🇦',
+          matches:[{ str:'GHA vs PAN', result:'L 0–1', goals:0, minutes:[] }] },
+      ],
+    },
+    lastUpdated: 'Jun 17, 2026',
+  };
+
+  // ═══════════════════════════════════════════════════
+  // PARSE openfootball JSON
+  // ═══════════════════════════════════════════════════
+  function parseData(json) {
+    var matches = json.matches || [];
+    var out = { como:{ total:0, players:[] }, pumas:{ total:0, players:[] } };
+
+    TRACKED.forEach(function(p) {
+      var played = matches.filter(function(m) {
+        return (m.team1===p.country || m.team2===p.country) && m.score && m.score.ft;
+      });
+
+      var pMatches = [], total = 0;
+
+      played.forEach(function(m) {
+        var isT1     = m.team1 === p.country;
+        var ft       = m.score.ft;
+        var us       = isT1 ? ft[0] : ft[1];
+        var them     = isT1 ? ft[1] : ft[0];
+        var opponent = isT1 ? m.team2 : m.team1;
+        var res      = (us>them?'W':us<them?'L':'D') + ' ' + us + '–' + them;
+        var mStr     = abbr(p.country) + ' vs ' + abbr(opponent);
+        var goalArr  = (isT1 ? m.goals1 : m.goals2) || [];
+        var g = 0, mins = [];
+        goalArr.forEach(function(goal) {
+          var sn = norm(goal.name);
+          if (p.tokens.some(function(t){ return sn.indexOf(norm(t))>=0; })) {
+            g++;
+            if (goal.minute) mins.push(goal.minute + "'");
+          }
+        });
+        total += g;
+        pMatches.push({ str:mStr, result:res, goals:g, minutes:mins });
+      });
+
+      var dest = p.club === 'como' ? out.como : out.pumas;
+      dest.total += total;
+      dest.players.push({ name:p.name, flag:p.flag, matches:pMatches });
+    });
+
+    return out;
+  }
+
+  // ═══════════════════════════════════════════════════
+  // RENDER
+  // ═══════════════════════════════════════════════════
+  function resultClass(r) {
+    if (!r) return '';
+    var c = r.charAt(0);
+    return c==='W' ? 'r-win' : c==='L' ? 'r-loss' : c==='D' ? 'r-draw' : '';
+  }
+
+  function buildCol(clubId) {
+    var data  = state[clubId];
+    var club  = clubId;
+    var label = clubId === 'como' ? 'Como 1907' : 'Pumas UNAM';
+    var cp    = data.players.length;
+
+    var html = '<div class="col-header ' + club + '">'
+      + '<div><div class="ch-label">Club</div><div class="ch-name ' + club + '">' + label + '</div></div>'
+      + '<div><div class="ch-label" style="text-align:right">Players</div><div class="ch-count">' + cp + '</div></div>'
+      + '</div>';
+
+    data.players.forEach(function(p) {
+      var total   = p.matches.reduce(function(s,m){ return s+m.goals; }, 0);
+      var scored  = total > 0;
+      var blkCls  = 'player-block ' + (scored ? 'scored ' + club : 'no-goal');
+      var talCls  = 'pb-tally ' + (scored ? club : 'zero');
+
+      html += '<div class="' + blkCls + '">'
+        // Header
+        + '<div class="pb-head">'
+        +   '<span class="pb-flag">' + p.flag + '</span>'
+        +   '<span class="pb-name">' + p.name + '</span>'
+        +   '<span class="' + talCls + '">'
+        +     '<span class="tally-n">' + total + '</span>'
+        +     '<span class="tally-ball">⚽</span>'
+        +   '</span>'
+        + '</div>';
+
+      // Match rows
+      if (p.matches.length) {
+        html += '<div class="match-rows">';
+        p.matches.forEach(function(m) {
+          var scored  = m.goals > 0;
+          var gCls    = 'mr-goal ' + (scored ? 'scored ' + club : 'zero');
+          var goalTxt = scored
+            ? '⚽ ' + (m.minutes && m.minutes.length ? m.minutes.join(' ') : '')
+            : '—';
+          html += '<div class="mr">'
+            + '<span class="mr-match">' + m.str + '</span>'
+            + '<span class="mr-result ' + resultClass(m.result) + '">' + m.result + '</span>'
+            + '<span class="' + gCls + '">' + goalTxt + '</span>'
+            + '</div>';
+        });
+        html += '</div>';
+      }
+
+      html += '</div>'; // /player-block
+    });
+
+    return html;
+  }
+
+  function render() {
+    var c = state.como, p = state.pumas;
+    var cp = c.players.length, pp = p.players.length;
+
+    // Scoreboard
+    document.getElementById('como-score').textContent  = c.total;
+    document.getElementById('pumas-score').textContent = p.total;
+    document.getElementById('como-meta').textContent   = cp + (cp===1?' Player':' Players');
+    document.getElementById('pumas-meta').textContent  = pp + (pp===1?' Player':' Players');
+
+    // Glow on leader
+    document.getElementById('como-score').classList.toggle('leading',  c.total > p.total);
+    document.getElementById('pumas-score').classList.toggle('leading', p.total > c.total);
+
+    // Leader ribbon
+    var pill = document.getElementById('leader-pill');
+    if      (c.total > p.total) { pill.style.background='var(--como)';  pill.style.color='#000'; pill.textContent='Como leads';  }
+    else if (p.total > c.total) { pill.style.background='var(--pumas)'; pill.style.color='#000'; pill.textContent='Pumas leads'; }
+    else                        { pill.style.background='rgba(255,255,255,.18)'; pill.style.color='var(--text)'; pill.textContent='Level'; }
+
+    // Columns
+    document.getElementById('como-col').innerHTML  = buildCol('como');
+    document.getElementById('pumas-col').innerHTML = buildCol('pumas');
+
+    // Timestamps
+    document.getElementById('last-upd').textContent    = state.lastUpdated;
+    document.getElementById('footer-date') &&
+      (document.getElementById('footer-date').textContent =
+        new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}));
+  }
+
+  // ═══════════════════════════════════════════════════
+  // UI HELPERS
+  // ═══════════════════════════════════════════════════
+  function setStatus(msg, type) {
+    var el = document.getElementById('status-msg');
+    el.textContent = msg;
+    el.className   = 'status-msg' + (type ? ' '+type : '');
+  }
+  function setLoading(on) {
+    var btn  = document.getElementById('update-btn');
+    var icon = document.getElementById('btn-icon');
+    var lbl  = document.getElementById('btn-label');
+    btn.disabled = on;
+    if (on) { icon.className='spinner'; icon.textContent=''; lbl.textContent='Updating…'; }
+    else    { icon.className='';        icon.textContent='↻'; lbl.textContent='Update Results'; }
+  }
+
+  // ═══════════════════════════════════════════════════
+  // FETCH
+  // ═══════════════════════════════════════════════════
+  function fetchResults() {
+    setLoading(true);
+    setStatus('');
+
+    fetch(DATA_URL, { cache:'no-cache' })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var lm = res.headers.get('Last-Modified');
+        return res.json().then(function(j){ return { json:j, lm:lm }; });
+      })
+      .then(function(data) {
+        var parsed = parseData(data.json);
+        state.como  = parsed.como;
+        state.pumas = parsed.pumas;
+        state.lastUpdated = data.lm
+          ? new Date(data.lm).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})
+          : new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+        render();
+        setStatus('✓ Updated', 'ok');
+        setLoading(false);
+      })
+      .catch(function(err) {
+        setStatus('Could not fetch: ' + err.message, 'err');
+        setLoading(false);
+      });
+  }
+
+  // ═══════════════════════════════════════════════════
+  // INIT
+  // ═══════════════════════════════════════════════════
+  render();
+  </script>
+</body>
+</html>
