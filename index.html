@@ -449,6 +449,15 @@
         render();
         setStatus('✓ Updated', 'ok');
         setLoading(false);
+        // Persist so the next page load starts from fresh data, not the
+        // hardcoded snapshot baked in at deploy time.
+        try {
+          localStorage.setItem('morata_state', JSON.stringify({
+            como:        state.como,
+            pumas:       state.pumas,
+            lastUpdated: state.lastUpdated,
+          }));
+        } catch(e) { /* storage unavailable — silent fail */ }
       })
       .catch(function(err) {
         setStatus('Could not fetch: ' + err.message, 'err');
@@ -457,9 +466,23 @@
   }
 
   // ═══════════════════════════════════════════════════
-  // INIT
+  // INIT — hydrate from localStorage if available,
+  //        otherwise fall back to hardcoded snapshot
   // ═══════════════════════════════════════════════════
-  render();
+  (function() {
+    try {
+      var saved = localStorage.getItem('morata_state');
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && parsed.como && parsed.pumas) {
+          state.como        = parsed.como;
+          state.pumas       = parsed.pumas;
+          state.lastUpdated = parsed.lastUpdated || state.lastUpdated;
+        }
+      }
+    } catch(e) { /* corrupt / unavailable — use hardcoded state */ }
+    render();
+  })();
   </script>
 </body>
 </html>
